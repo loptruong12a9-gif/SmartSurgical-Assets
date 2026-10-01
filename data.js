@@ -1,4 +1,4 @@
-var APP_VERSION = "v3.7 GOLD (FINAL) (14:58:35 21/9/2026)";
+var APP_VERSION = "v3.7 GOLD (FINAL) (15:28:13 1/10/2026)";
 var kitReportDataStore = {};
 var kitDefinitions = [
     {
@@ -263,49 +263,50 @@ allKitsData["BẮT CON 1"] = [
     "stt": 4,
     "name": "KÉO EACULAP",
     "code": "BC557R",
-    "quantity": 1
+    "quantity": 1,
+    "note": ""
   },
   {
     "stt": 5,
     "name": "KỀM KẸP KIM",
     "code": "HB2202",
-    "quantity": 1,
-    "note": "2 CÁI"
+    "quantity": 2,
+    "note": ""
   },
   {
     "stt": 6,
     "name": "NHÍP CÓ MẤU",
     "code": "HB0302",
-    "quantity": 3,
-    "note": "1"
+    "quantity": 1,
+    "note": ""
   },
   {
     "stt": 7,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD051R",
-    "quantity": 3,
-    "note": "1"
+    "quantity": 1,
+    "note": ""
   },
   {
     "stt": 8,
     "name": "KOCHER THẲNG",
     "code": "BH646R",
-    "quantity": 2,
-    "note": "3 Cái"
+    "quantity": 3,
+    "note": ""
   },
   {
     "stt": 9,
     "name": "KẸP TAM GIÁC",
     "code": "EA061R",
-    "quantity": 1,
-    "note": "3"
+    "quantity": 3,
+    "note": ""
   },
   {
     "stt": 10,
     "name": "KẸP TĂM BÔNG",
-    "code": "BF122R",
-    "quantity": 1,
-    "note": "2"
+    "code": "BF123R",
+    "quantity": 2,
+    "note": ""
   },
   {
     "stt": 11,
@@ -335,12 +336,12 @@ allKitsData["BẮT CON 1"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 28,
+    "quantity": 29,
     "bold": true
   }
 ];
 allKitsData["BẮT CON 1"].footer = "ĐÃ KIỂM 01/2026";
-allKitsData["BẮT CON 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BẮT CON 1"].sterilDate = "2026-10-01T08:28:03.929Z";
 // Data for BẮT CON 2
 allKitsData["BẮT CON 2"] = [
   {
@@ -7201,7 +7202,7 @@ allKitsData["TIỂU PHẪU 3"] = [
   {
     "stt": 5,
     "name": "NHÍP CÓ MẤU",
-    "code": "BD559R",
+    "code": "BD557R",
     "quantity": 1
   },
   {
