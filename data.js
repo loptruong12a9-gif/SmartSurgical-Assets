@@ -1,241 +1,244 @@
-var APP_VERSION = "v3.7 GOLD (FINAL) (15:28:13 1/10/2026)";
-var kitReportDataStore = {};
+var APP_VERSION = "v3.7 GOLD (FINAL) (09:49:43 27/11/2026)";
 var kitDefinitions = [
-    {
-        "id": 20,
-        "baseName": "BỘ BẮT CON",
-        "prefix": "BẮT CON",
-        "count": 3,
-        "icon": "fa-child",
-        "color": "icon-green"
-    },
-    {
-        "id": 1,
-        "baseName": "BỘ CẮT TỬ CUNG",
-        "prefix": "CTC",
-        "count": 3,
-        "icon": "fa-scissors",
-        "color": "icon-pink"
-    },
-    {
-        "id": 23,
-        "baseName": "BỘ DỤNG CỤ NS DÂY CHẰNG",
-        "prefix": "NS DÂY CHẰNG",
-        "count": 0,
-        "icon": "fa-joint",
-        "color": "icon-teal",
-        "extraSubKits": [
-            "BỘ LẤY GÂN - DÂY CHẰNG",
-            "BỘ NS LẤY GÂN MÁC"
-        ]
-    },
-    {
-        "id": 19,
-        "baseName": "BỘ KHOAN PIN",
-        "prefix": "KHOAN PIN",
-        "count": 1,
-        "icon": "fa-screwdriver",
-        "color": "icon-blue"
-    },
-    {
-        "id": 21,
-        "baseName": "BỘ LÕM NGỰC",
-        "prefix": "LÕM NGỰC",
-        "count": 1,
-        "icon": "fa-lungs",
-        "color": "icon-blue"
-    },
-    {
-        "id": 22,
-        "baseName": "BỘ THÁO VIS ĐA NĂNG",
-        "prefix": "BỘ THÁO VIS ĐA NĂNG",
-        "count": 1,
-        "icon": "fa-screwdriver-wrench",
-        "color": "icon-blue"
-    },
-    {
-        "id": 10,
-        "baseName": "BỘ THẦN KINH MẠCH MÁU",
-        "prefix": "THẦN KINH",
-        "count": 15,
-        "icon": "fa-heart-pulse",
-        "color": "icon-red"
-    },
-    {
-        "id": 11,
-        "baseName": "BỘ TIỂU PHẪU",
-        "prefix": "TIỂU PHẪU",
-        "count": 4,
-        "icon": "fa-syringe",
-        "color": "icon-green"
-    },
-    {
-        "id": 16,
-        "baseName": "CAPPA",
-        "prefix": "CAPPA",
-        "count": 2,
-        "icon": "fa-notes-medical",
-        "color": "icon-indigo"
-    },
-    {
-        "id": 24,
-        "baseName": "DỤNG CỤ LẺ",
-        "prefix": "DỤNG CỤ LẺ",
-        "count": 0,
-        "icon": "fa-toolbox",
-        "color": "icon-orange",
-        "extraSubKits": [
-            "DỤNG CỤ MỔ HỞ LẺ",
-            "DỤNG CỤ NỘI SOI LẺ"
-        ]
-    },
-    {
-        "id": 12,
-        "baseName": "ĐẠI PHẪU",
-        "prefix": "ĐẠI PHẪU",
-        "count": 1,
-        "icon": "fa-user-nurse",
-        "color": "icon-red"
-    },
-    {
-        "id": 3,
-        "baseName": "HC Ố CỔ TAY",
-        "prefix": "HC Ố CỔ TAY",
-        "count": 1,
-        "icon": "fa-hand-paper",
-        "color": "icon-teal"
-    },
-    {
-        "id": 2,
-        "baseName": "KHỚP GỐI",
-        "prefix": "KHỚP GỐI",
-        "count": 0,
-        "icon": "fa-bone",
-        "color": "icon-blue",
-        "extraSubKits": [
-            "BỘ LẤY DÂY CHẰNG"
-        ]
-    },
-    {
-        "id": 4,
-        "baseName": "NIỆU",
-        "prefix": "NIỆU",
-        "count": 3,
-        "icon": "fa-filter",
-        "color": "icon-orange",
-        "extraSubKits": [
-            "BỘ NONG NIỆU ĐẠO"
-        ]
-    },
-    {
-        "id": 5,
-        "baseName": "NỘI SOI SẢN",
-        "prefix": "NS SẢN",
-        "count": 1,
-        "icon": "fa-baby",
-        "color": "icon-pink"
-    },
-    {
-        "id": 6,
-        "baseName": "NỘI SOI TỔNG QUÁT",
-        "prefix": "NS TỔNG QUÁT",
-        "count": 2,
-        "icon": "fa-microscope",
-        "color": "icon-indigo"
-    },
-    {
-        "id": 7,
-        "baseName": "SỌ NÃO",
-        "prefix": "SỌ NÃO",
-        "count": 1,
-        "icon": "fa-brain",
-        "color": "icon-purple"
-    },
-    {
-        "id": 8,
-        "baseName": "TAI MŨI HỌNG",
-        "prefix": "TAI MŨI HỌNG",
-        "count": 0,
-        "icon": "fa-head-side-virus",
-        "color": "icon-pink",
-        "extraSubKits": [
-            "NS TAI MŨI HỌNG",
-            "SOI TREO TMH",
-            "BỘ NẠO VA",
-            "BỘ CẮT AMIDAN CŨ",
-            "BỘ CẮT AMIDAN MỚI 1",
-            "BỘ CẮT A MỚI 2",
-            "BỘ TAI"
-        ]
-    },
-    {
-        "id": 18,
-        "baseName": "THOÁT VỊ CỔ",
-        "prefix": "TV CỔ",
-        "count": 1,
-        "icon": "fa-head-side-mask",
-        "color": "icon-green"
-    },
-    {
-        "id": 17,
-        "baseName": "THOÁT VỊ LƯNG",
-        "prefix": "TV LƯNG",
-        "count": 2,
-        "icon": "fa-crutch",
-        "color": "icon-blue"
-    },
-    {
-        "id": 13,
-        "baseName": "TRUNG PHẪU",
-        "prefix": "TRUNG PHẪU",
-        "count": 2,
-        "icon": "fa-user-md",
-        "color": "icon-blue"
-    },
-    {
-        "id": 9,
-        "baseName": "VI PHẪU",
-        "prefix": "VI PHẪU",
-        "count": 0,
-        "icon": "fa-microscope",
-        "color": "icon-teal",
-        "extraSubKits": [
-            "VI PHẪU BS PHƯỚC",
-            "VP CỘT SỐNG",
-            "VI PHẪU CŨ (MỔ HỞ)"
-        ]
-    },
-    {
-        "id": 15,
-        "baseName": "XƯƠNG CHI DƯỚI",
-        "prefix": "XƯƠNG CHI DƯỚI",
-        "count": 1,
-        "icon": "fa-wheelchair",
-        "color": "icon-purple"
-    },
-    {
-        "id": 14,
-        "baseName": "XƯƠNG CHI TRÊN",
-        "prefix": "XƯƠNG CHI TRÊN",
-        "count": 1,
-        "icon": "fa-hand-holding-medical",
-        "color": "icon-orange"
-    }
+  {
+    "id": 1,
+    "baseName": "BỘ CẮT TỬ CUNG",
+    "prefix": "CTC",
+    "count": 3,
+    "icon": "fa-scissors",
+    "color": "icon-pink"
+  },
+  {
+    "id": 2,
+    "baseName": "KHỚP GỐI",
+    "prefix": "KHỚP GỐI",
+    "count": 0,
+    "icon": "fa-bone",
+    "color": "icon-blue",
+    "extraSubKits": [
+      "BỘ LẤY DÂY CHẰNG"
+    ]
+  },
+  {
+    "id": 3,
+    "baseName": "HC Ố CỔ TAY",
+    "prefix": "HC Ố CỔ TAY",
+    "count": 1,
+    "icon": "fa-hand-paper",
+    "color": "icon-teal"
+  },
+  {
+    "id": 4,
+    "baseName": "NIỆU",
+    "prefix": "NIỆU",
+    "count": 3,
+    "icon": "fa-filter",
+    "color": "icon-orange",
+    "extraSubKits": [
+      "BỘ NONG NIỆU ĐẠO"
+    ]
+  },
+  {
+    "id": 5,
+    "baseName": "NỘI SOI SẢN",
+    "prefix": "NS SẢN",
+    "count": 1,
+    "icon": "fa-baby",
+    "color": "icon-pink"
+  },
+  {
+    "id": 6,
+    "baseName": "NỘI SOI TỔNG QUÁT",
+    "prefix": "NS TỔNG QUÁT",
+    "count": 2,
+    "icon": "fa-microscope",
+    "color": "icon-indigo"
+  },
+  {
+    "id": 7,
+    "baseName": "SỌ NÃO",
+    "prefix": "SỌ NÃO",
+    "count": 1,
+    "icon": "fa-brain",
+    "color": "icon-purple"
+  },
+  {
+    "id": 8,
+    "baseName": "TAI MŨI HỌNG",
+    "prefix": "TAI MŨI HỌNG",
+    "count": 0,
+    "icon": "fa-head-side-virus",
+    "color": "icon-pink",
+    "extraSubKits": [
+      "NS TAI MŨI HỌNG",
+      "SOI TREO TMH",
+      "BỘ NẠO VA",
+      "BỘ CẮT AMIDAN CŨ",
+      "BỘ CẮT AMIDAN MỚI 1",
+      "BỘ CẮT A MỚI 2",
+      "BỘ TAI"
+    ]
+  },
+  {
+    "id": 9,
+    "baseName": "VI PHẪU",
+    "prefix": "VI PHẪU",
+    "count": 0,
+    "icon": "fa-microscope",
+    "color": "icon-teal",
+    "extraSubKits": [
+      "VI PHẪU BS PHƯỚC",
+      "VP CỘT SỐNG",
+      "VI PHẪU CŨ (MỔ HỞ)"
+    ]
+  },
+  {
+    "id": 10,
+    "baseName": "BỘ THẦN KINH MẠCH MÁU",
+    "prefix": "THẦN KINH",
+    "count": 15,
+    "icon": "fa-heart-pulse",
+    "color": "icon-red"
+  },
+  {
+    "id": 11,
+    "baseName": "BỘ TIỂU PHẪU",
+    "prefix": "TIỂU PHẪU",
+    "count": 4,
+    "icon": "fa-syringe",
+    "color": "icon-green"
+  },
+  {
+    "id": 12,
+    "baseName": "ĐẠI PHẪU",
+    "prefix": "ĐẠI PHẪU",
+    "count": 1,
+    "icon": "fa-user-nurse",
+    "color": "icon-red"
+  },
+  {
+    "id": 13,
+    "baseName": "TRUNG PHẪU",
+    "prefix": "TRUNG PHẪU",
+    "count": 2,
+    "icon": "fa-user-md",
+    "color": "icon-blue"
+  },
+  {
+    "id": 14,
+    "baseName": "XƯƠNG CHI TRÊN",
+    "prefix": "XƯƠNG CHI TRÊN",
+    "count": 1,
+    "icon": "fa-hand-holding-medical",
+    "color": "icon-orange"
+  },
+  {
+    "id": 15,
+    "baseName": "XƯƠNG CHI DƯỚI",
+    "prefix": "XƯƠNG CHI DƯỚI",
+    "count": 1,
+    "icon": "fa-wheelchair",
+    "color": "icon-purple"
+  },
+  {
+    "id": 16,
+    "baseName": "CAPPA",
+    "prefix": "CAPPA",
+    "count": 2,
+    "icon": "fa-notes-medical",
+    "color": "icon-indigo"
+  },
+  {
+    "id": 17,
+    "baseName": "THOÁT VỊ LƯNG",
+    "prefix": "TV LƯNG",
+    "count": 2,
+    "icon": "fa-crutch",
+    "color": "icon-blue"
+  },
+  {
+    "id": 18,
+    "baseName": "THOÁT VỊ CỔ",
+    "prefix": "TV CỔ",
+    "count": 1,
+    "icon": "fa-head-side-mask",
+    "color": "icon-green"
+  },
+  {
+    "id": 19,
+    "baseName": "BỘ KHOAN PIN",
+    "prefix": "KHOAN PIN",
+    "count": 1,
+    "icon": "fa-screwdriver",
+    "color": "icon-blue"
+  },
+  {
+    "id": 20,
+    "baseName": "BỘ BẮT CON",
+    "prefix": "BẮT CON",
+    "count": 3,
+    "icon": "fa-child",
+    "color": "icon-green"
+  },
+  {
+    "id": 21,
+    "baseName": "BỘ LÕM NGỰC",
+    "prefix": "LÕM NGỰC",
+    "count": 1,
+    "icon": "fa-lungs",
+    "color": "icon-blue"
+  },
+  {
+    "id": 22,
+    "baseName": "BỘ THÁO VIS ĐA NĂNG",
+    "prefix": "BỘ THÁO VIS ĐA NĂNG",
+    "count": 1,
+    "icon": "fa-screwdriver-wrench",
+    "color": "icon-blue"
+  },
+  {
+    "id": 23,
+    "baseName": "BỘ DỤNG CỤ NS DÂY CHẰNG",
+    "prefix": "NS DÂY CHẰNG",
+    "count": 0,
+    "icon": "fa-joint",
+    "color": "icon-teal",
+    "extraSubKits": [
+      "BỘ LẤY GÂN - DÂY CHẰNG",
+      "BỘ NS LẤY GÂN MÁC"
+    ]
+  },
+  {
+    "id": 24,
+    "baseName": "DỤNG CỤ LẺ",
+    "prefix": "DỤNG CỤ LẺ",
+    "count": 0,
+    "icon": "fa-toolbox",
+    "color": "icon-orange",
+    "extraSubKits": [
+      "DỤNG CỤ MỔ HỞ LẺ",
+      "DỤNG CỤ NỘI SOI LẺ"
+    ]
+  }
 ];
-var allKitsData = allKitsData || {};
+let allKitsData = {};
 
 function initializeData() {
-    kitDefinitions.forEach(def => {
-        const prefix = def.prefix.normalize('NFC');
-        if (def.count === 1) { if (!allKitsData[prefix]) allKitsData[prefix] = []; }
-        else if (def.count > 1) {
-            for (let i = 1; i <= def.count; i++) {
-                const key = `${prefix} ${i}`;
-                if (!allKitsData[key]) allKitsData[key] = [];
-            }
-        }
-        if (def.extraSubKits) { def.extraSubKits.forEach(name => { const sub = name.normalize('NFC'); if (!allKitsData[sub]) allKitsData[sub] = []; }); }
-    });
+  kitDefinitions.forEach(def => {
+    if (def.count === 1) {
+      if (!allKitsData[def.prefix]) allKitsData[def.prefix] = [];
+    } else if (def.count > 1) {
+      for (let i = 1; i <= def.count; i++) {
+        const key = `${def.prefix} ${i}`;
+        if (!allKitsData[key]) allKitsData[key] = [];
+      }
+    }
+    if (def.extraSubKits) {
+      def.extraSubKits.forEach(subName => {
+        if (!allKitsData[subName]) allKitsData[subName] = [];
+      });
+    }
+  });
 }
 initializeData();
 
@@ -250,7 +253,7 @@ allKitsData["BẮT CON 1"] = [
   {
     "stt": 2,
     "name": "FIXANG",
-    "code": "BF432R+431R +436R",
+    "code": "BF432R<br>431R<br>436R",
     "quantity": 4
   },
   {
@@ -263,50 +266,43 @@ allKitsData["BẮT CON 1"] = [
     "stt": 4,
     "name": "KÉO EACULAP",
     "code": "BC557R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 5,
     "name": "KỀM KẸP KIM",
     "code": "HB2202",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 6,
     "name": "NHÍP CÓ MẤU",
     "code": "HB0302",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 7,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD051R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 8,
     "name": "KOCHER THẲNG",
     "code": "BH646R",
-    "quantity": 3,
-    "note": ""
+    "quantity": 3
   },
   {
     "stt": 9,
     "name": "KẸP TAM GIÁC",
     "code": "EA061R",
-    "quantity": 3,
-    "note": ""
+    "quantity": 3
   },
   {
     "stt": 10,
     "name": "KẸP TĂM BÔNG",
     "code": "BF123R",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 11,
@@ -322,7 +318,7 @@ allKitsData["BẮT CON 1"] = [
   },
   {
     "stt": 13,
-    "name": "PARAPOP",
+    "name": "PARAPOP TRUNG",
     "code": "BT021R",
     "quantity": 2
   },
@@ -340,16 +336,14 @@ allKitsData["BẮT CON 1"] = [
     "bold": true
   }
 ];
-allKitsData["BẮT CON 1"].footer = "ĐÃ KIỂM 01/2026";
-allKitsData["BẮT CON 1"].sterilDate = "2026-10-01T08:28:03.929Z";
+allKitsData["BẮT CON 1"].footer = "ĐÃ KIỂM 16/10/2026";
 // Data for BẮT CON 2
 allKitsData["BẮT CON 2"] = [
   {
     "stt": 1,
     "name": "KELLY TRUNG",
     "code": "BH165R",
-    "quantity": 4,
-    "note": "6"
+    "quantity": 6
   },
   {
     "stt": 2,
@@ -373,15 +367,13 @@ allKitsData["BẮT CON 2"] = [
     "stt": 5,
     "name": "KÉO CẮT CHỈ",
     "code": "50121",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 6,
     "name": "KÉO MAYO",
     "code": "BC557R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -433,7 +425,7 @@ allKitsData["BẮT CON 2"] = [
   },
   {
     "stt": 15,
-    "name": "PARAPOP",
+    "name": "PARAPOP TRUNG",
     "code": "BT021R",
     "quantity": 2
   },
@@ -447,20 +439,18 @@ allKitsData["BẮT CON 2"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 26,
+    "quantity": 28,
     "bold": true
   }
 ];
-allKitsData["BẮT CON 2"].footer = "ĐÃ KIỂM";
-allKitsData["BẮT CON 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BẮT CON 2"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for BẮT CON 3
 allKitsData["BẮT CON 3"] = [
   {
     "stt": 1,
     "name": "KELLY TRUNG",
     "code": "BH135R",
-    "quantity": 6,
-    "note": "GÃY 2"
+    "quantity": 6
   },
   {
     "stt": 2,
@@ -544,8 +534,7 @@ allKitsData["BẮT CON 3"] = [
     "bold": true
   }
 ];
-allKitsData["BẮT CON 3"].footer = "ĐÃ KIỂM";
-allKitsData["BẮT CON 3"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BẮT CON 3"].footer = "ĐÃ KIỂM 08/06/2026";
 // Data for BỘ CẮT A MỚI 2
 allKitsData["BỘ CẮT A MỚI 2"] = [
   {
@@ -556,7 +545,7 @@ allKitsData["BỘ CẮT A MỚI 2"] = [
   },
   {
     "stt": 2,
-    "name": "BANH MIỆNG",
+    "name": "BANH MIỆNG + ĐÈ LƯỠI KO LỖ",
     "code": "",
     "quantity": 1
   },
@@ -622,8 +611,7 @@ allKitsData["BỘ CẮT A MỚI 2"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ CẮT A MỚI 2"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ CẮT A MỚI 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ CẮT A MỚI 2"].footer = "ĐÃ KIỂM 01/07/2026";
 // Data for BỘ CẮT AMIDAN CŨ
 allKitsData["BỘ CẮT AMIDAN CŨ"] = [
   {
@@ -684,22 +672,19 @@ allKitsData["BỘ CẮT AMIDAN CŨ"] = [
     "stt": 10,
     "name": "ALISS",
     "code": "",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 11,
     "name": "KÉO MAYO",
     "code": "BC557R",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 12,
     "name": "KÉO MESK",
     "code": "",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 13,
@@ -715,8 +700,7 @@ allKitsData["BỘ CẮT AMIDAN CŨ"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ CẮT AMIDAN CŨ"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ CẮT AMIDAN CŨ"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ CẮT AMIDAN CŨ"].footer = "ĐÃ KIỂM 25/05/2026";
 // Data for BỘ CẮT AMIDAN MỚI 1
 allKitsData["BỘ CẮT AMIDAN MỚI 1"] = [
   {
@@ -747,15 +731,13 @@ allKitsData["BỘ CẮT AMIDAN MỚI 1"] = [
     "stt": 5,
     "name": "KÉO MESK",
     "code": "",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 6,
     "name": "KÉO CẮT CHỈ",
     "code": "BC346R",
-    "quantity": 1,
-    "note": "CÙN, MẺ"
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -791,8 +773,7 @@ allKitsData["BỘ CẮT AMIDAN MỚI 1"] = [
     "stt": 12,
     "name": "KELLY",
     "code": "",
-    "quantity": 1,
-    "note": "CỨNG, RỈ SÉT"
+    "quantity": 1
   },
   {
     "stt": 13,
@@ -808,8 +789,7 @@ allKitsData["BỘ CẮT AMIDAN MỚI 1"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ CẮT AMIDAN MỚI 1"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ CẮT AMIDAN MỚI 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ CẮT AMIDAN MỚI 1"].footer = "ĐÃ KIỂM 08/09/2026";
 // Data for BỘ LẤY DÂY CHẰNG
 allKitsData["BỘ LẤY DÂY CHẰNG"] = [
   {
@@ -952,8 +932,7 @@ allKitsData["BỘ LẤY DÂY CHẰNG"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ LẤY DÂY CHẰNG"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ LẤY DÂY CHẰNG"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ LẤY DÂY CHẰNG"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for BỘ LẤY GÂN - DÂY CHẰNG
 allKitsData["BỘ LẤY GÂN - DÂY CHẰNG"] = [
   {
@@ -1097,7 +1076,6 @@ allKitsData["BỘ LẤY GÂN - DÂY CHẰNG"] = [
   }
 ];
 allKitsData["BỘ LẤY GÂN - DÂY CHẰNG"].footer = "ĐÃ KIỂM 02/2026";
-allKitsData["BỘ LẤY GÂN - DÂY CHẰNG"].sterilDate = "2026-09-21T07:50:50.570Z";
 // Data for BỘ NẠO VA
 allKitsData["BỘ NẠO VA"] = [
   {
@@ -1132,8 +1110,7 @@ allKitsData["BỘ NẠO VA"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ NẠO VA"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ NẠO VA"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ NẠO VA"].footer = "ĐÃ KIỂM 01/07/2026";
 // Data for BỘ NONG NIỆU ĐẠO
 allKitsData["BỘ NONG NIỆU ĐẠO"] = [
   {
@@ -1240,8 +1217,7 @@ allKitsData["BỘ NONG NIỆU ĐẠO"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ NONG NIỆU ĐẠO"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ NONG NIỆU ĐẠO"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ NONG NIỆU ĐẠO"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for BỘ NS LẤY GÂN MÁC
 allKitsData["BỘ NS LẤY GÂN MÁC"] = [
   {
@@ -1277,7 +1253,6 @@ allKitsData["BỘ NS LẤY GÂN MÁC"] = [
   }
 ];
 allKitsData["BỘ NS LẤY GÂN MÁC"].footer = "ĐÃ KIỂM 02/2026";
-allKitsData["BỘ NS LẤY GÂN MÁC"].sterilDate = "2026-09-21T07:50:50.570Z";
 // Data for BỘ TAI
 allKitsData["BỘ TAI"] = [
   {
@@ -1314,8 +1289,7 @@ allKitsData["BỘ TAI"] = [
     "stt": 6,
     "name": "CÂY ĐỊNH VỊ",
     "code": "",
-    "quantity": 1,
-    "note": "GÃY ĐẦU"
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -1349,8 +1323,7 @@ allKitsData["BỘ TAI"] = [
     "bold": true
   }
 ];
-allKitsData["BỘ TAI"].footer = "ĐÃ KIỂM";
-allKitsData["BỘ TAI"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["BỘ TAI"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for BỘ THÁO VIS ĐA NĂNG
 allKitsData["BỘ THÁO VIS ĐA NĂNG"] = [
   {
@@ -1733,8 +1706,7 @@ allKitsData["CAPPA 1"] = [
     "bold": true
   }
 ];
-allKitsData["CAPPA 1"].footer = "ĐÃ KIỂM";
-allKitsData["CAPPA 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["CAPPA 1"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for CAPPA 2
 allKitsData["CAPPA 2"] = [
   {
@@ -1805,8 +1777,7 @@ allKitsData["CAPPA 2"] = [
     "bold": true
   }
 ];
-allKitsData["CAPPA 2"].footer = "ĐÃ KIỂM";
-allKitsData["CAPPA 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["CAPPA 2"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for CTC 1
 allKitsData["CTC 1"] = [
   {
@@ -1877,7 +1848,7 @@ allKitsData["CTC 1"] = [
   },
   {
     "stt": 12,
-    "name": "PARAPOP",
+    "name": "PARAPOP TRUNG",
     "code": "BT021R",
     "quantity": 2
   },
@@ -1957,14 +1928,13 @@ allKitsData["CTC 1"] = [
     "stt": 25,
     "name": "KELLY NHỎ DÀI",
     "code": "BH211R",
-    "quantity": 3
+    "quantity": 5
   },
   {
     "stt": 26,
     "name": "KELLY TRUNG",
     "code": "BH165R",
-    "quantity": 8,
-    "note": "LỆCH HÀM 1"
+    "quantity": 10
   },
   {
     "stt": 27,
@@ -2006,22 +1976,19 @@ allKitsData["CTC 1"] = [
     "stt": 33,
     "name": "KÉO MESS",
     "code": "BC277R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 34,
     "name": "KÉO CẮT CHỈ",
     "code": "120031170",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 35,
     "name": "NHÍP DÀI KHÔNG MẤU",
     "code": "BVHD",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 36,
@@ -2048,28 +2015,39 @@ allKitsData["CTC 1"] = [
     "quantity": 1
   },
   {
+    "stt": 40,
+    "name": "KELLY LỚN",
+    "code": "BH445R",
+    "quantity": 4
+  },
+  {
+    "stt": 41,
+    "name": "CÁN DAO SỐ 4",
+    "code": "",
+    "quantity": 1
+  },
+  {
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 72,
+    "quantity": 81,
     "bold": true
   }
 ];
-allKitsData["CTC 1"].footer = "ĐÃ KIỂM";
-allKitsData["CTC 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["CTC 1"].footer = "ĐÃ KIỂM 26/11/2026";
 // Data for CTC 2
 allKitsData["CTC 2"] = [
   {
     "stt": 1,
     "name": "KELLY CONG TRUNG",
     "code": "BH165R",
-    "quantity": 8
+    "quantity": 10
   },
   {
     "stt": 2,
     "name": "KELLY CONG ỐM DÀI",
     "code": "BH211",
-    "quantity": 3
+    "quantity": 5
   },
   {
     "stt": 3,
@@ -2087,15 +2065,13 @@ allKitsData["CTC 2"] = [
     "stt": 5,
     "name": "ALISS NGẮN",
     "code": "EA016",
-    "quantity": 2,
-    "note": "LỆCH HÀM 1"
+    "quantity": 2
   },
   {
     "stt": 6,
     "name": "FIXANG",
     "code": "BF431",
-    "quantity": 5,
-    "note": "HƯ 1"
+    "quantity": 5
   },
   {
     "stt": 7,
@@ -2173,15 +2149,13 @@ allKitsData["CTC 2"] = [
     "stt": 19,
     "name": "KÉO CẮT CHỈ",
     "code": "LAWTON",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 20,
     "name": "KÉO MESK",
     "code": "BC277",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 21,
@@ -2215,8 +2189,8 @@ allKitsData["CTC 2"] = [
   },
   {
     "stt": 26,
-    "name": "PARAPOP LỚN",
-    "code": "BT021",
+    "name": "PARAPOP TRUNG",
+    "code": "BT021R",
     "quantity": 2
   },
   {
@@ -2274,15 +2248,20 @@ allKitsData["CTC 2"] = [
     "quantity": 1
   },
   {
+    "stt": 36,
+    "name": "KELLY LỚN",
+    "code": "BH445R",
+    "quantity": 4
+  },
+  {
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 70,
+    "quantity": 78,
     "bold": true
   }
 ];
-allKitsData["CTC 2"].footer = "ĐÃ KIỂM";
-allKitsData["CTC 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["CTC 2"].footer = "ĐÃ KIỂM 26/11/2026";
 // Data for CTC 3
 allKitsData["CTC 3"] = [
   {
@@ -2383,10 +2362,9 @@ allKitsData["CTC 3"] = [
   },
   {
     "stt": 17,
-    "name": "FIXXANG",
+    "name": "FIX SANG",
     "code": "BF431R",
-    "quantity": 5,
-    "note": ""
+    "quantity": 5
   },
   {
     "stt": 18,
@@ -2404,20 +2382,19 @@ allKitsData["CTC 3"] = [
     "stt": 20,
     "name": "ALISS NGẮN",
     "code": "EA016R",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 21,
     "name": "KELLY NHỎ ỐM DÀI",
     "code": "BH211R",
-    "quantity": 4
+    "quantity": 5
   },
   {
     "stt": 22,
     "name": "KELLY TRUNG",
     "code": "BH165R",
-    "quantity": 8
+    "quantity": 10
   },
   {
     "stt": 23,
@@ -2453,15 +2430,13 @@ allKitsData["CTC 3"] = [
     "stt": 28,
     "name": "KÉO MESK",
     "code": "BC277R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 29,
     "name": "KÉO CẮT CHỈ",
     "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 30,
@@ -2494,15 +2469,20 @@ allKitsData["CTC 3"] = [
     "quantity": 2
   },
   {
+    "stt": 35,
+    "name": "KELLY LỚN",
+    "code": "BH445R",
+    "quantity": 4
+  },
+  {
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 64,
+    "quantity": 71,
     "bold": true
   }
 ];
-allKitsData["CTC 3"].footer = "ĐÃ KIỂM";
-allKitsData["CTC 3"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["CTC 3"].footer = "ĐÃ KIỂM 12/07/2026";
 // Data for DỤNG CỤ MỔ HỞ LẺ
 allKitsData["DỤNG CỤ MỔ HỞ LẺ"] = [
   {
@@ -2947,7 +2927,6 @@ allKitsData["DỤNG CỤ MỔ HỞ LẺ"] = [
   }
 ];
 allKitsData["DỤNG CỤ MỔ HỞ LẺ"].footer = "ĐÃ KIỂM";
-allKitsData["DỤNG CỤ MỔ HỞ LẺ"].sterilDate = "2026-09-21T07:50:50.570Z";
 // Data for DỤNG CỤ NỘI SOI LẺ
 allKitsData["DỤNG CỤ NỘI SOI LẺ"] = [
   {
@@ -3200,7 +3179,6 @@ allKitsData["DỤNG CỤ NỘI SOI LẺ"] = [
   }
 ];
 allKitsData["DỤNG CỤ NỘI SOI LẺ"].footer = "ĐÃ KIỂM 02/2026";
-allKitsData["DỤNG CỤ NỘI SOI LẺ"].sterilDate = "2026-09-21T07:50:50.570Z";
 // Data for ĐẠI PHẪU
 allKitsData["ĐẠI PHẪU"] = [
   {
@@ -3223,7 +3201,7 @@ allKitsData["ĐẠI PHẪU"] = [
   },
   {
     "stt": 4,
-    "name": "PARAPOP",
+    "name": "PARAPOP NHỎ",
     "code": "BT020R",
     "quantity": 2
   },
@@ -3290,14 +3268,14 @@ allKitsData["ĐẠI PHẪU"] = [
   {
     "stt": 15,
     "name": "KELLY CONG",
-    "code": "BH135R",
-    "quantity": 9
+    "code": "BH135R-9 CÂY",
+    "quantity": 10
   },
   {
     "stt": 16,
-    "name": "KELLY CONG",
-    "code": "BH141R",
-    "quantity": 1
+    "name": "",
+    "code": "BH141R-1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 17,
@@ -3309,8 +3287,7 @@ allKitsData["ĐẠI PHẪU"] = [
     "stt": 18,
     "name": "ALISS NGẮN",
     "code": "EA016R",
-    "quantity": 4,
-    "note": "HƯ 3"
+    "quantity": 4
   },
   {
     "stt": 19,
@@ -3321,16 +3298,14 @@ allKitsData["ĐẠI PHẪU"] = [
   {
     "stt": 20,
     "name": "KỀM KẸP KIM",
-    "code": "BM236R",
-    "quantity": 1,
-    "note": "HƯ"
+    "code": "BM066R",
+    "quantity": 1
   },
   {
     "stt": 21,
     "name": "KÉO CẮT CHỈ",
-    "code": "",
-    "quantity": 1,
-    "note": "CÙN"
+    "code": "BC236R",
+    "quantity": 1
   },
   {
     "stt": 22,
@@ -3370,10 +3345,10 @@ allKitsData["ĐẠI PHẪU"] = [
   },
   {
     "stt": 28,
-    "name": "KÉO MESK",
-    "code": "SNOW",
+    "name": "KÉO MESK CÁN VÀNG",
+    "code": "BC277R",
     "quantity": 1,
-    "note": "CÙN"
+    "note": "MỚI"
   },
   {
     "stt": "",
@@ -3383,93 +3358,80 @@ allKitsData["ĐẠI PHẪU"] = [
     "bold": true
   }
 ];
-allKitsData["ĐẠI PHẪU"].footer = "ĐÃ KIỂM";
-allKitsData["ĐẠI PHẪU"].sterilDate = "2026-08-12T04:04:57.871Z";
+allKitsData["ĐẠI PHẪU"].footer = "ĐÃ KIỂM 12/08/2026";
 // Data for HC Ố CỔ TAY
 allKitsData["HC Ố CỔ TAY"] = [
   {
     "stt": 1,
     "name": "KÉO CẮT CHỈ",
     "code": "LAWTON",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 2,
     "name": "KÉO MESS CÁN VÀNG",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 3,
     "name": "KÉO MESS NHỌN",
     "code": "BC157R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 4,
     "name": "ALISS",
     "code": "HB4302",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 5,
     "name": "ALISS",
     "code": "AE016R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 6,
     "name": "CÁN DAO SỐ 3",
     "code": "BB073",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 7,
     "name": "KELLY NHỎ",
     "code": "BH111R",
-    "quantity": 10,
-    "note": ""
+    "quantity": 10
   },
   {
     "stt": 8,
     "name": "NHÍP VI PHẪU KO MẤU",
     "code": "",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 9,
     "name": "NHÍP VI PHẪU CÓ MẤU",
     "code": "",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 10,
     "name": "KÌỀM KẸP KIM",
     "code": "BM016R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 11,
-    "name": "FIX SÁNG",
-    "code": "BF432R+B7013+BF437R",
-    "quantity": 4,
-    "note": ""
+    "name": "FIXSANG",
+    "code": "BF432R<br>B7013<br>BF437R",
+    "quantity": 4
   },
   {
     "stt": 12,
     "name": "BĂNG DA NHỎ",
     "code": "BVHD",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 13,
@@ -3482,15 +3444,13 @@ allKitsData["HC Ố CỔ TAY"] = [
     "stt": 14,
     "name": "QUẺ DẪN ĐƯỜNG",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 15,
-    "name": "PARAPOP NHỌ",
-    "code": "BT020",
-    "quantity": 2,
-    "note": ""
+    "name": "PARAPOP NHỎ",
+    "code": "BT020R",
+    "quantity": 2
   },
   {
     "stt": "",
@@ -3500,8 +3460,7 @@ allKitsData["HC Ố CỔ TAY"] = [
     "bold": true
   }
 ];
-allKitsData["HC Ố CỔ TAY"].footer = "ĐÃ KIỂM";
-allKitsData["HC Ố CỔ TAY"].sterilDate = "2026-08-20T13:43:18.079Z";
+allKitsData["HC Ố CỔ TAY"].footer = "ĐÃ KIỂM 10/07/2026";
 // Data for KHOAN PIN
 allKitsData["KHOAN PIN"] = [
   {
@@ -3542,12 +3501,12 @@ allKitsData["KHOAN PIN"] = [
     "bold": true
   }
 ];
-allKitsData["KHOAN PIN"].footer = "ĐÃ KIỂM";
+allKitsData["KHOAN PIN"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for LÕM NGỰC
 allKitsData["LÕM NGỰC"] = [
   {
     "stt": 1,
-    "name": "PARAPOP NHỎ",
+    "name": "PARAPOP TRUNG",
     "code": "",
     "quantity": 2
   },
@@ -3583,32 +3542,39 @@ allKitsData["LÕM NGỰC"] = [
   },
   {
     "stt": 7,
-    "name": "NHÍP CÓ MẤU - NHÍP KHÔNG MẤU",
+    "name": "NHÍP CÓ MẤU",
     "code": "",
-    "quantity": 2,
-    "note": "1-1 ADSON"
+    "quantity": 1,
+    "note": "PAKISTAN"
   },
   {
     "stt": 8,
+    "name": "NHÍP KHÔNG MẤU",
+    "code": "",
+    "quantity": 1
+  },
+  {
+    "stt": 9,
     "name": "KÉO",
     "code": "",
     "quantity": 2
   },
   {
-    "stt": 9,
+    "stt": 10,
     "name": "FIXXANG",
     "code": "",
     "quantity": 3
   },
   {
-    "stt": 10,
+    "stt": 11,
     "name": "CÁN DAO",
     "code": "",
-    "quantity": 1
+    "quantity": 1,
+    "note": "GÃY"
   },
   {
-    "stt": 11,
-    "name": "PARAPOP LỚN",
+    "stt": 12,
+    "name": "PARAPOP NHỎ",
     "code": "",
     "quantity": 2
   },
@@ -3620,7 +3586,7 @@ allKitsData["LÕM NGỰC"] = [
     "bold": true
   }
 ];
-allKitsData["LÕM NGỰC"].footer = "ĐÃ KIỂM";
+allKitsData["LÕM NGỰC"].footer = "ĐÃ KIỂM 21/08/2026";
 // Data for NIỆU 1
 allKitsData["NIỆU 1"] = [
   {
@@ -3655,13 +3621,13 @@ allKitsData["NIỆU 1"] = [
   },
   {
     "stt": 6,
-    "name": "RICHARSON LỚN",
+    "name": "RICHARDSON LỚN",
     "code": "BT472R",
     "quantity": 1
   },
   {
     "stt": 7,
-    "name": "RICHARSON NHỎ",
+    "name": "RICHARDSON NHỎ",
     "code": "BT471R",
     "quantity": 2
   },
@@ -3710,7 +3676,7 @@ allKitsData["NIỆU 1"] = [
   {
     "stt": 15,
     "name": "BẮT CÓC",
-    "code": "BB936+BB033R",
+    "code": "BB936<br>BB033R",
     "quantity": 2
   },
   {
@@ -3775,13 +3741,13 @@ allKitsData["NIỆU 1"] = [
   },
   {
     "stt": 26,
-    "name": "RANDAN CONG",
+    "name": "RANDALL CONG",
     "code": "EF052R",
     "quantity": 2
   },
   {
     "stt": 27,
-    "name": "RANDAN THẲNG",
+    "name": "RANDALL THẲNG",
     "code": "EF051R",
     "quantity": 1
   },
@@ -3842,7 +3808,7 @@ allKitsData["NIỆU 1"] = [
   {
     "stt": 37,
     "name": "KÉO MESK",
-    "code": "BC607R",
+    "code": "BC 277R",
     "quantity": 1
   },
   {
@@ -3859,8 +3825,7 @@ allKitsData["NIỆU 1"] = [
     "bold": true
   }
 ];
-allKitsData["NIỆU 1"].footer = "ĐÃ KIỂM";
-allKitsData["NIỆU 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NIỆU 1"].footer = "ĐÃ KIỂM 13/06/2026";
 // Data for NIỆU 2
 allKitsData["NIỆU 2"] = [
   {
@@ -3895,13 +3860,13 @@ allKitsData["NIỆU 2"] = [
   },
   {
     "stt": 6,
-    "name": "RICHARSON LỚN",
+    "name": "RICHARDSON LỚN",
     "code": "BT472R",
     "quantity": 1
   },
   {
     "stt": 7,
-    "name": "RICHARSON NHỎ",
+    "name": "RICHARDSON NHỎ",
     "code": "BT471R",
     "quantity": 2
   },
@@ -3949,7 +3914,7 @@ allKitsData["NIỆU 2"] = [
   },
   {
     "stt": 15,
-    "name": "PARAPOP LỚN",
+    "name": "PARAPOP TRUNG",
     "code": "BT021R",
     "quantity": 2
   },
@@ -3999,7 +3964,7 @@ allKitsData["NIỆU 2"] = [
     "stt": 23,
     "name": "KELLY CONG NHỎ",
     "code": "BH165R",
-    "quantity": 10
+    "quantity": 9
   },
   {
     "stt": 24,
@@ -4011,18 +3976,17 @@ allKitsData["NIỆU 2"] = [
     "stt": 25,
     "name": "ALISS",
     "code": "EA014R + EA016R",
-    "quantity": 2,
-    "note": "HƯ CẢ 2"
+    "quantity": 2
   },
   {
     "stt": 26,
-    "name": "RANGDAN CONG",
+    "name": "RANDALL CONG",
     "code": "EF053R",
     "quantity": 1
   },
   {
     "stt": 27,
-    "name": "RANGDAN THẲNG",
+    "name": "RANDALL THẲNG",
     "code": "EF051R",
     "quantity": 1
   },
@@ -4030,8 +3994,7 @@ allKitsData["NIỆU 2"] = [
     "stt": 28,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BVHD",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 29,
@@ -4043,8 +4006,7 @@ allKitsData["NIỆU 2"] = [
     "stt": 30,
     "name": "NHÍP CÓ MẤU",
     "code": "BD537R",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 31,
@@ -4060,10 +4022,10 @@ allKitsData["NIỆU 2"] = [
   },
   {
     "stt": 33,
-    "name": "CLAMP CONG ( BỎ QUA NIỆU 3)",
+    "name": "CLAMP CONG",
     "code": "FB465R",
     "quantity": 1,
-    "note": "BỎ QUA NIỆU 3"
+    "note": "BỎ qua niệu cũ 3"
   },
   {
     "stt": 34,
@@ -4075,29 +4037,25 @@ allKitsData["NIỆU 2"] = [
     "stt": 35,
     "name": "KỀM KẸP KIM",
     "code": "BM275R",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 36,
     "name": "KÈM KẸP KIM",
     "code": "BM236R",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 37,
     "name": "KÉO CẮT CHỈ",
     "code": "BVHD",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 38,
     "name": "KÉO MESK",
     "code": "GERMANY",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 39,
@@ -4121,12 +4079,11 @@ allKitsData["NIỆU 2"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 71,
+    "quantity": 70,
     "bold": true
   }
 ];
-allKitsData["NIỆU 2"].footer = "ĐÃ KIỂM";
-allKitsData["NIỆU 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NIỆU 2"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for NIỆU 3
 allKitsData["NIỆU 3"] = [
   {
@@ -4205,7 +4162,7 @@ allKitsData["NIỆU 3"] = [
     "stt": 13,
     "name": "BABCOCK NGẮN",
     "code": "",
-    "quantity": 1
+    "quantity": 2
   },
   {
     "stt": 14,
@@ -4233,7 +4190,7 @@ allKitsData["NIỆU 3"] = [
   },
   {
     "stt": 18,
-    "name": "RECHARSON",
+    "name": "RECHARDSON",
     "code": "",
     "quantity": 2
   },
@@ -4251,7 +4208,7 @@ allKitsData["NIỆU 3"] = [
   },
   {
     "stt": 21,
-    "name": "CÂY NAO",
+    "name": "CÂY NẠO",
     "code": "BVHD",
     "quantity": 2
   },
@@ -4269,21 +4226,21 @@ allKitsData["NIỆU 3"] = [
   },
   {
     "stt": 24,
-    "name": "RANDAL CONG 90 ĐỘ",
+    "name": "RANDALL CONG 90 ĐỘ",
     "code": "",
     "quantity": 3
   },
   {
     "stt": 25,
-    "name": "RANDAL LỚ",
+    "name": "RANDALL LỚN",
     "code": "",
     "quantity": 1
   },
   {
     "stt": 26,
     "name": "CLAMP RUỘT",
-    "code": "",
-    "quantity": 2
+    "code": "2 không mã -1-FB465R",
+    "quantity": 3
   },
   {
     "stt": 27,
@@ -4301,18 +4258,17 @@ allKitsData["NIỆU 3"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 77,
+    "quantity": 79,
     "bold": true
   }
 ];
-allKitsData["NIỆU 3"].footer = "ĐÃ KIỂM";
-allKitsData["NIỆU 3"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NIỆU 3"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for NS SẢN
 allKitsData["NS SẢN"] = [
   {
     "stt": 1,
     "name": "VỎ NGOÀI",
-    "code": "LOTX064, LOTW583, LOTX171",
+    "code": "33300",
     "quantity": 5
   },
   {
@@ -4341,14 +4297,14 @@ allKitsData["NS SẢN"] = [
   },
   {
     "stt": 6,
-    "name": "NÒNG NHỌN 10MM TRƠN",
+    "name": "NÒNG NHỌN 10 TRƠN",
     "code": "LOTYT132",
     "quantity": 1
   },
   {
     "stt": 7,
-    "name": "NÒNG NHỌN 10MM XOẮN",
-    "code": "LOTMA, LOT2T01",
+    "name": "NÒNG NHỌN 10 XOẮN",
+    "code": "LOTMA<br>LOT2T01",
     "quantity": 2
   },
   {
@@ -4359,7 +4315,7 @@ allKitsData["NS SẢN"] = [
   },
   {
     "stt": 9,
-    "name": "NÒNG NHỌN 5MM XOẮN",
+    "name": "NÒNG NHỌN 5 XOẮN",
     "code": "LOT2T01",
     "quantity": 1
   },
@@ -4385,8 +4341,7 @@ allKitsData["NS SẢN"] = [
     "stt": 13,
     "name": "BẮT CÓC",
     "code": "LOTMA31 02R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 14,
@@ -4426,7 +4381,7 @@ allKitsData["NS SẢN"] = [
     "bold": true
   }
 ];
-allKitsData["NS SẢN"].footer = "ĐÃ KIỂM";
+allKitsData["NS SẢN"].footer = "ĐÃ KIỂM 27/06/2026";
 // Data for NS TAI MŨI HỌNG
 allKitsData["NS TAI MŨI HỌNG"] = [
   {
@@ -4505,29 +4460,25 @@ allKitsData["NS TAI MŨI HỌNG"] = [
     "stt": 13,
     "name": "KÉO THẲNG",
     "code": "",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 14,
     "name": "KÉO CONG",
     "code": "",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 15,
     "name": "KELLY CONG",
     "code": "SU2723",
-    "quantity": 1,
-    "note": "MÒN,HƯ"
+    "quantity": 1
   },
   {
     "stt": 16,
     "name": "KỀM KẸP KIM",
     "code": "BM237R",
-    "quantity": 1,
-    "note": "MÒN,HƯ"
+    "quantity": 1
   },
   {
     "stt": 17,
@@ -4585,37 +4536,32 @@ allKitsData["NS TAI MŨI HỌNG"] = [
     "bold": true
   }
 ];
-allKitsData["NS TAI MŨI HỌNG"].footer = "ĐÃ KIỂM";
-allKitsData["NS TAI MŨI HỌNG"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NS TAI MŨI HỌNG"].footer = "ĐÃ KIỂM 29/10/2026";
 // Data for NS TỔNG QUÁT 1
 allKitsData["NS TỔNG QUÁT 1"] = [
   {
     "stt": 1,
     "name": "TAY CẦM CÓ KHÓA",
     "code": "",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 2,
     "name": "TAY CẦM KHÔNG KHÓA",
     "code": "",
-    "quantity": 4,
-    "note": ""
+    "quantity": 4
   },
   {
     "stt": 3,
     "name": "VỎ LẮP DỤNG CỤ",
     "code": "",
-    "quantity": 8,
-    "note": ""
+    "quantity": 8
   },
   {
     "stt": 4,
     "name": "LAM KẸP RUỘT",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 5,
@@ -4705,12 +4651,11 @@ allKitsData["NS TỔNG QUÁT 1"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 38,
+    "quantity": 39,
     "bold": true
   }
 ];
-allKitsData["NS TỔNG QUÁT 1"].footer = "ĐÃ KIỂM";
-allKitsData["NS TỔNG QUÁT 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NS TỔNG QUÁT 1"].footer = "ĐÃ KIỂM 24/09/2026";
 // Data for NS TỔNG QUÁT 2
 allKitsData["NS TỔNG QUÁT 2"] = [
   {
@@ -4834,7 +4779,7 @@ allKitsData["NS TỔNG QUÁT 2"] = [
   },
   {
     "stt": 18,
-    "name": "Móc đốt",
+    "name": "móc đốt",
     "code": "26775UF",
     "quantity": 1,
     "note": "KARL-STORZ"
@@ -4917,8 +4862,7 @@ allKitsData["NS TỔNG QUÁT 2"] = [
     "bold": true
   }
 ];
-allKitsData["NS TỔNG QUÁT 2"].footer = "ĐÃ KIỂM 01/2026";
-allKitsData["NS TỔNG QUÁT 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["NS TỔNG QUÁT 2"].footer = "ĐÃ KIỂM 22/09/2026";
 // Data for SỌ NÃO
 allKitsData["SỌ NÃO"] = [
   {
@@ -5199,8 +5143,7 @@ allKitsData["SỌ NÃO"] = [
     "bold": true
   }
 ];
-allKitsData["SỌ NÃO"].footer = "ĐÃ KIỂM";
-allKitsData["SỌ NÃO"].sterilDate = "2026-03-11T01:40:08.980Z";
+allKitsData["SỌ NÃO"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for SOI TREO TMH
 allKitsData["SOI TREO TMH"] = [
   {
@@ -5290,8 +5233,7 @@ allKitsData["SOI TREO TMH"] = [
     "bold": true
   }
 ];
-allKitsData["SOI TREO TMH"].footer = "ĐÃ KIỂM";
-allKitsData["SOI TREO TMH"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["SOI TREO TMH"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for THẦN KINH 1
 allKitsData["THẦN KINH 1"] = [
   {
@@ -5303,7 +5245,7 @@ allKitsData["THẦN KINH 1"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R, BH141R, BH125R, HB0602 (HEBU)",
+    "code": "BH135R,<br>BH141R,<br>BH125R,<br>HB0602 (HEBU)",
     "quantity": 15
   },
   {
@@ -5315,13 +5257,13 @@ allKitsData["THẦN KINH 1"] = [
   {
     "stt": 4,
     "name": "NHÍP KHÔNG MẤU",
-    "code": "BD031R, BD029R",
+    "code": "BD031R,<br>BD029R",
     "quantity": 2
   },
   {
     "stt": 5,
     "name": "ALISS",
-    "code": "5.EA016R, 1.HB4302",
+    "code": "5.EA016R<br>1.HB4302",
     "quantity": 6
   },
   {
@@ -5347,15 +5289,13 @@ allKitsData["THẦN KINH 1"] = [
     "stt": 9,
     "name": "KÉO MESK",
     "code": "ROLAN",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 10,
     "name": "KÉO CẮT CHỈ",
     "code": "GERMANY",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 11,
@@ -5383,8 +5323,7 @@ allKitsData["THẦN KINH 1"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 1"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 1"].footer = "ĐÃ KIỂM 25/11/2026";
 // Data for THẦN KINH 2
 allKitsData["THẦN KINH 2"] = [
   {
@@ -5396,21 +5335,21 @@ allKitsData["THẦN KINH 2"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 13
+    "code": "BH135R-13 CÂY",
+    "quantity": 15
   },
   {
     "stt": 3,
-    "name": "KELLY TRUNG",
-    "code": "BH141R",
-    "quantity": 1
+    "name": "",
+    "code": "BH141R- 1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 4,
-    "name": "KELLY TRUNG",
-    "code": "HB0602 (HEBU)",
-    "quantity": 1,
-    "note": "HEBU"
+    "name": "",
+    "code": "HB0602 - 1 CÂY",
+    "quantity": "",
+    "note": "(HEBU)"
   },
   {
     "stt": 5,
@@ -5422,8 +5361,7 @@ allKitsData["THẦN KINH 2"] = [
     "stt": 6,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD029R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -5434,14 +5372,13 @@ allKitsData["THẦN KINH 2"] = [
   {
     "stt": 8,
     "name": "ALISS",
-    "code": "4.HB4302, 2.EA016R (HEBU)",
-    "quantity": 6,
-    "note": ""
+    "code": "4-HB4302<br>2-EA016R",
+    "quantity": 6
   },
   {
     "stt": 9,
     "name": "KỀM KẸP KIM",
-    "code": "LAWTON",
+    "code": "BM066R",
     "quantity": 1
   },
   {
@@ -5466,8 +5403,7 @@ allKitsData["THẦN KINH 2"] = [
     "stt": 13,
     "name": "KÉO MESK",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 14,
@@ -5501,8 +5437,7 @@ allKitsData["THẦN KINH 2"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 2"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 2"].footer = "ĐÃ KIỂM 15/10/2026";
 // Data for THẦN KINH 3
 allKitsData["THẦN KINH 3"] = [
   {
@@ -5514,40 +5449,41 @@ allKitsData["THẦN KINH 3"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 12,
-    "note": ""
+    "code": "BH135R-12 CÂY",
+    "quantity": 15
   },
   {
     "stt": 3,
-    "name": "KELLY TRUNG",
-    "code": "BH141R",
-    "quantity": 1
+    "name": "",
+    "code": "BH141R-01 CÂY",
+    "quantity": ""
   },
   {
     "stt": 4,
-    "name": "KELLY TRUNG",
-    "code": "HB0602 (HEBU)",
-    "quantity": 2
+    "name": "",
+    "code": "HB0602-02 CÂY",
+    "quantity": "",
+    "note": "(HEBU)"
   },
   {
     "stt": 5,
     "name": "NHÍP CÓ MẤU",
-    "code": "HB0302 (HEBU)",
-    "quantity": 1
+    "code": "HB0302",
+    "quantity": 1,
+    "note": "(HEBU)"
   },
   {
     "stt": 6,
     "name": "NHÍP KHÔNG MẤU",
-    "code": "HB0223 (HEBU)",
-    "quantity": 1
+    "code": "HB0223",
+    "quantity": 1,
+    "note": "(HEBU)"
   },
   {
     "stt": 7,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD031R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 8,
@@ -5583,15 +5519,13 @@ allKitsData["THẦN KINH 3"] = [
     "stt": 13,
     "name": "KÉO MESK",
     "code": "BC265R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 14,
     "name": "KÉO CẮT CHỈ",
-    "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "code": "BC326R",
+    "quantity": 1
   },
   {
     "stt": 15,
@@ -5613,8 +5547,7 @@ allKitsData["THẦN KINH 3"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 3"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 3"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 3"].footer = "ĐÃ KIỂM 25/11/2026";
 // Data for THẦN KINH 4
 allKitsData["THẦN KINH 4"] = [
   {
@@ -5626,14 +5559,15 @@ allKitsData["THẦN KINH 4"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 13
+    "code": "13 CÂY- BH135R",
+    "quantity": 15
   },
   {
     "stt": 3,
-    "name": "KELLY TRUNG",
-    "code": "HB0602 (HEBU)",
-    "quantity": 2
+    "name": "",
+    "code": "02 CÂY -HB0602",
+    "quantity": "",
+    "note": "(HEBU)"
   },
   {
     "stt": 4,
@@ -5645,34 +5579,32 @@ allKitsData["THẦN KINH 4"] = [
     "stt": 5,
     "name": "NHÍP KHÔNG MẤU",
     "code": "HB0225 (HEBU)",
-    "quantity": 2
+    "quantity": 1
   },
   {
     "stt": 6,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD029R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 7,
     "name": "ALISS",
-    "code": "EA016R",
-    "quantity": 4,
-    "note": ""
+    "code": "EA016R- 4 CÂY",
+    "quantity": 6
   },
   {
     "stt": 8,
-    "name": "ALISS",
-    "code": "HB4302 (HEBU)",
-    "quantity": 2
+    "name": "",
+    "code": "HB4302 - 2 CÂY",
+    "quantity": "",
+    "note": "(HEBU)"
   },
   {
     "stt": 9,
     "name": "KỀM KẸP KIM",
     "code": "BM 066R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 10,
@@ -5696,8 +5628,7 @@ allKitsData["THẦN KINH 4"] = [
     "stt": 13,
     "name": "KÉO CẮT CHỈ",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 14,
@@ -5721,12 +5652,11 @@ allKitsData["THẦN KINH 4"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 45,
+    "quantity": 44,
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 4"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 4"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 4"].footer = "ĐÃ KIỂM 02/11/2026";
 // Data for THẦN KINH 5
 allKitsData["THẦN KINH 5"] = [
   {
@@ -5734,26 +5664,25 @@ allKitsData["THẦN KINH 5"] = [
     "name": "KELLY NHỎ",
     "code": "BH111R",
     "quantity": 5,
-    "note": "Gãy 1"
+    "note": "1 HEBU"
   },
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH141R",
-    "quantity": 1
+    "code": "BH141R-1 CÂY",
+    "quantity": 15
   },
   {
     "stt": 3,
-    "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 14
+    "name": "",
+    "code": "BH135R-14 CÂY",
+    "quantity": ""
   },
   {
     "stt": 4,
     "name": "NHÍP CÓ MẤU",
     "code": "BD559R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 5,
@@ -5801,15 +5730,13 @@ allKitsData["THẦN KINH 5"] = [
     "stt": 12,
     "name": "KÉO MESK",
     "code": "CÁN VÀNG",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 13,
     "name": "KÉO CẮT CHỈ",
     "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 14,
@@ -5837,13 +5764,12 @@ allKitsData["THẦN KINH 5"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 5"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 5"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 5"].footer = "ĐÃ KIỂM 25/09/2026";
 // Data for THẦN KINH 6
 allKitsData["THẦN KINH 6"] = [
   {
     "stt": 1,
-    "name": "KELLY NHỎ 111R",
+    "name": "KELLY NHỎ",
     "code": "BH111R",
     "quantity": 5
   },
@@ -5851,8 +5777,7 @@ allKitsData["THẦN KINH 6"] = [
     "stt": 2,
     "name": "KELLY TRUNG",
     "code": "BH135R",
-    "quantity": 15,
-    "note": ""
+    "quantity": 15
   },
   {
     "stt": 3,
@@ -5876,8 +5801,7 @@ allKitsData["THẦN KINH 6"] = [
     "stt": 6,
     "name": "KỀM KẸP KIM",
     "code": "BM066R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -5895,15 +5819,13 @@ allKitsData["THẦN KINH 6"] = [
     "stt": 9,
     "name": "KÉO MESK",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 10,
     "name": "KÉO CẮT CHỈ",
-    "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "code": "BC326R",
+    "quantity": 1
   },
   {
     "stt": 11,
@@ -5913,7 +5835,7 @@ allKitsData["THẦN KINH 6"] = [
   },
   {
     "stt": 12,
-    "name": "PARABOP LỚN",
+    "name": "PARABOP TRUNG",
     "code": "",
     "quantity": 2
   },
@@ -5931,8 +5853,7 @@ allKitsData["THẦN KINH 6"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 6"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 6"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 6"].footer = "ĐÃ KIỂM 10/09/2026";
 // Data for THẦN KINH 7
 allKitsData["THẦN KINH 7"] = [
   {
@@ -5944,20 +5865,21 @@ allKitsData["THẦN KINH 7"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 13
+    "code": "BH135R-13 CÂY",
+    "quantity": 15
   },
   {
     "stt": 3,
-    "name": "KELLY TRUNG",
-    "code": "BH141R",
-    "quantity": 1
+    "name": "",
+    "code": "BH141R-1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 4,
-    "name": "KELLY TRUNG",
-    "code": "HB0602 (HEBU)",
-    "quantity": 1
+    "name": "",
+    "code": "HB0602-1 CÂY",
+    "quantity": "",
+    "note": "(HEBU)"
   },
   {
     "stt": 5,
@@ -5981,8 +5903,7 @@ allKitsData["THẦN KINH 7"] = [
     "stt": 8,
     "name": "ALISS",
     "code": "EA016R",
-    "quantity": 6,
-    "note": ""
+    "quantity": 6
   },
   {
     "stt": 9,
@@ -5999,34 +5920,32 @@ allKitsData["THẦN KINH 7"] = [
   {
     "stt": 11,
     "name": "FIX XĂNG",
-    "code": "BF437R",
-    "quantity": 3
+    "code": "BF437R- 3 CÂY",
+    "quantity": 6
   },
   {
     "stt": 12,
-    "name": "FIX XĂNG",
-    "code": "BF431R",
-    "quantity": 2
+    "name": "",
+    "code": "BF431R-2 CÂY",
+    "quantity": ""
   },
   {
     "stt": 13,
-    "name": "FIX XĂNG",
-    "code": "KHÔNG MÃ",
-    "quantity": 1
+    "name": "",
+    "code": "KHÔNG MÃ - 1CÂY",
+    "quantity": ""
   },
   {
     "stt": 14,
     "name": "KÉO MESK",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 15,
     "name": "KÉO CẮT CHỈ",
     "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 16,
@@ -6054,43 +5973,39 @@ allKitsData["THẦN KINH 7"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 7"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 7"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 7"].footer = "ĐÃ KIỂM 23/09/2026";
 // Data for THẦN KINH 8
 allKitsData["THẦN KINH 8"] = [
   {
     "stt": 1,
-    "name": "KELLY NHỎ 111R",
-    "code": "BH111R",
-    "quantity": 4,
-    "note": "HEBU"
+    "name": "KELLY NHỎ",
+    "code": "BH111R- 4 CÂY",
+    "quantity": 5
   },
   {
     "stt": 2,
-    "name": "KELLY NHỎ 111R",
-    "code": "HB05015",
-    "quantity": 1,
+    "name": "",
+    "code": "HB05015- 1 CÂY",
+    "quantity": "",
     "note": "HEBU"
   },
   {
     "stt": 3,
     "name": "KELLY TRUNG",
-    "code": "BH135R",
-    "quantity": 12
+    "code": "BH135R- 12 CÂY",
+    "quantity": 15
   },
   {
     "stt": 4,
-    "name": "KELLY TRUNG",
-    "code": "BH141R",
-    "quantity": 1,
-    "note": "HEBU"
+    "name": "",
+    "code": "BH141R - 1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 5,
-    "name": "KELLY TRUNG",
-    "code": "HB0602",
-    "quantity": 2,
-    "note": "HEBU"
+    "name": "",
+    "code": "HB0602 - 2 CÂY",
+    "quantity": ""
   },
   {
     "stt": 6,
@@ -6114,15 +6029,14 @@ allKitsData["THẦN KINH 8"] = [
     "stt": 9,
     "name": "ALISS",
     "code": "EA016R",
-    "quantity": 4,
-    "note": ""
+    "quantity": 4
   },
   {
     "stt": 10,
     "name": "ALISS",
     "code": "HB4302",
     "quantity": 2,
-    "note": ""
+    "note": "HEBU"
   },
   {
     "stt": 11,
@@ -6139,61 +6053,47 @@ allKitsData["THẦN KINH 8"] = [
   {
     "stt": 13,
     "name": "FIX XĂNG",
-    "code": "BF437R",
-    "quantity": 4
+    "code": "BF437R-5 CÂY",
+    "quantity": 6
   },
   {
     "stt": 14,
-    "name": "FIX XĂNG",
-    "code": "BF431R",
-    "quantity": 1
+    "name": "",
+    "code": "BF431R-1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 15,
-    "name": "FIX XĂNG",
-    "code": "PAKISTAN",
+    "name": "KÉO MESK",
+    "code": "BC271R",
     "quantity": 1
   },
   {
     "stt": 16,
-    "name": "KÉO MESK",
-    "code": "HB2258",
-    "quantity": 1,
-    "note": ""
+    "name": "KÉO CẮT CHỈ",
+    "code": "BC346R",
+    "quantity": 1
   },
   {
     "stt": 17,
-    "name": "KÉO CẮT CHỈ",
-    "code": "BC346R",
-    "quantity": 1,
-    "note": ""
+    "name": "PARABOP NHỎ",
+    "code": "BT020R",
+    "quantity": 2
   },
   {
     "stt": 18,
-    "name": "PARABOP NHỎ",
-    "code": "BT020R",
-    "quantity": 1
-  },
-  {
-    "stt": 19,
-    "name": "PARABOP NHỎ",
-    "code": "KHÔNG SỐ",
-    "quantity": 1
-  },
-  {
-    "stt": 20,
     "name": "PARABOP TRUNG",
     "code": "BT021R",
     "quantity": 2
   },
   {
-    "stt": 21,
+    "stt": 19,
     "name": "CÁN DAO SỐ 7",
     "code": "BB077R",
     "quantity": 1
   },
   {
-    "stt": 22,
+    "stt": 20,
     "name": "NHÍP ADSON",
     "code": "PAKISTAN",
     "quantity": 1
@@ -6206,8 +6106,7 @@ allKitsData["THẦN KINH 8"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 8"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 8"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 8"].footer = "ĐÃ KIỂM 23/10/2026";
 // Data for THẦN KINH 9
 allKitsData["THẦN KINH 9"] = [
   {
@@ -6220,9 +6119,8 @@ allKitsData["THẦN KINH 9"] = [
   {
     "stt": 2,
     "name": "KELLY TRUNG",
-    "code": "BH135R, BH141R, BH135R",
-    "quantity": 15,
-    "note": ""
+    "code": "BH135R<br>BH141R<br>BH135R",
+    "quantity": 15
   },
   {
     "stt": 3,
@@ -6234,15 +6132,13 @@ allKitsData["THẦN KINH 9"] = [
     "stt": 4,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD031R, BD047R",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 5,
     "name": "ALISS",
     "code": "EA016R, HB4302",
-    "quantity": 6,
-    "note": ""
+    "quantity": 6
   },
   {
     "stt": 6,
@@ -6265,16 +6161,14 @@ allKitsData["THẦN KINH 9"] = [
   {
     "stt": 9,
     "name": "KÉO MESK",
-    "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "code": "B0271R",
+    "quantity": 1
   },
   {
     "stt": 10,
     "name": "KÉO CẮT CHỈ",
-    "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "code": "BC326R",
+    "quantity": 1
   },
   {
     "stt": 11,
@@ -6302,8 +6196,7 @@ allKitsData["THẦN KINH 9"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 9"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 9"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 9"].footer = "ĐÃ KIỂM 23/10/2026";
 // Data for THẦN KINH 10
 allKitsData["THẦN KINH 10"] = [
   {
@@ -6323,20 +6216,18 @@ allKitsData["THẦN KINH 10"] = [
     "stt": 3,
     "name": "NHÍP CÓ MẤU",
     "code": "BD559R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 4,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD029R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 5,
     "name": "NHÍP KHÔNG MẤU",
-    "code": "HB0225 (HEBU)",
+    "code": "HB0225",
     "quantity": 1
   },
   {
@@ -6348,15 +6239,14 @@ allKitsData["THẦN KINH 10"] = [
   {
     "stt": 7,
     "name": "ALISS",
-    "code": "HB4302 (HEBU)",
+    "code": "HB4302",
     "quantity": 1
   },
   {
     "stt": 8,
     "name": "KỀM KẸP KIM",
     "code": "BM066R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 9,
@@ -6367,40 +6257,38 @@ allKitsData["THẦN KINH 10"] = [
   {
     "stt": 10,
     "name": "FIX XĂNG",
-    "code": "BF431R",
-    "quantity": 1
+    "code": "BF431R-1 CÂY",
+    "quantity": 6
   },
   {
     "stt": 11,
-    "name": "FIX XĂNG",
-    "code": "BF437R",
-    "quantity": 3
+    "name": "",
+    "code": "BF437R-3 CÂY",
+    "quantity": ""
   },
   {
     "stt": 12,
-    "name": "FIX XĂNG",
-    "code": "BF432R",
-    "quantity": 1
+    "name": "",
+    "code": "BF432R-1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 13,
-    "name": "FIX XĂNG",
-    "code": "LAWTON",
-    "quantity": 1
+    "name": "",
+    "code": "LAWTON-1 CÂY",
+    "quantity": ""
   },
   {
     "stt": 14,
     "name": "KÉO MESK",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 15,
     "name": "KÉO CẮT CHỈ",
-    "code": "BC236R",
-    "quantity": 1,
-    "note": ""
+    "code": "BC326R",
+    "quantity": 1
   },
   {
     "stt": 16,
@@ -6428,8 +6316,7 @@ allKitsData["THẦN KINH 10"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 10"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 10"].sterilDate = "2026-09-21T07:48:50.883Z";
+allKitsData["THẦN KINH 10"].footer = "ĐÃ KIỂM 21/10/2026";
 // Data for THẦN KINH 11
 allKitsData["THẦN KINH 11"] = [
   {
@@ -6472,8 +6359,7 @@ allKitsData["THẦN KINH 11"] = [
     "stt": 7,
     "name": "KỀM KẸP KIM",
     "code": "HB2202",
-    "quantity": 1,
-    "note": "HƯ"
+    "quantity": 1
   },
   {
     "stt": 8,
@@ -6498,8 +6384,7 @@ allKitsData["THẦN KINH 11"] = [
     "stt": 11,
     "name": "KÉO CẮT CHỈ",
     "code": "HB1706",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 12,
@@ -6509,7 +6394,7 @@ allKitsData["THẦN KINH 11"] = [
   },
   {
     "stt": 13,
-    "name": "PARABOP LỚN",
+    "name": "PARABOP TRUNG",
     "code": "HB3161",
     "quantity": 2
   },
@@ -6533,8 +6418,7 @@ allKitsData["THẦN KINH 11"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 11"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 11"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 11"].footer = "ĐÃ KIỂM 16/11/2026";
 // Data for THẦN KINH 12
 allKitsData["THẦN KINH 12"] = [
   {
@@ -6565,8 +6449,7 @@ allKitsData["THẦN KINH 12"] = [
     "stt": 5,
     "name": "NHÍP KHÔNG MẤU",
     "code": "HB0223",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 6,
@@ -6601,19 +6484,19 @@ allKitsData["THẦN KINH 12"] = [
   {
     "stt": 11,
     "name": "KÉO CẮT CHỈ",
-    "code": "HB1706\nHB1798",
-    "quantity": 2
+    "code": "HB1706",
+    "quantity": 1
   },
   {
     "stt": 12,
     "name": "PARABOP NHỎ",
-    "code": "HB3160, 1.KHÔNG TÊN",
+    "code": "HB3160",
     "quantity": 2
   },
   {
     "stt": 13,
     "name": "PARABOP TRUNG",
-    "code": "HB3161, 1.KHÔNG TÊN",
+    "code": "HB3161",
     "quantity": 2
   },
   {
@@ -6632,12 +6515,11 @@ allKitsData["THẦN KINH 12"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 46,
+    "quantity": 45,
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 12"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 12"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 12"].footer = "ĐÃ KIỂM 16/11/2026";
 // Data for THẦN KINH 13
 allKitsData["THẦN KINH 13"] = [
   {
@@ -6692,22 +6574,19 @@ allKitsData["THẦN KINH 13"] = [
     "stt": 9,
     "name": "FIX XĂNG",
     "code": "HB0772",
-    "quantity": 6,
-    "note": ""
+    "quantity": 6
   },
   {
     "stt": 10,
     "name": "KÉO MESK",
     "code": "HB2285",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 11,
     "name": "KÉO CẮT CHỈ",
     "code": "HB1706",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 12,
@@ -6717,7 +6596,7 @@ allKitsData["THẦN KINH 13"] = [
   },
   {
     "stt": 13,
-    "name": "PARABOP LỚN",
+    "name": "PARABOP TRUNG",
     "code": "HB3161",
     "quantity": 2
   },
@@ -6731,8 +6610,7 @@ allKitsData["THẦN KINH 13"] = [
     "stt": 15,
     "name": "KÉO MAYO",
     "code": "HB1798",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": "",
@@ -6742,8 +6620,7 @@ allKitsData["THẦN KINH 13"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 13"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 13"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 13"].footer = "ĐÃ KIỂM 26/10/2026";
 // Data for THẦN KINH 14
 allKitsData["THẦN KINH 14"] = [
   {
@@ -6780,8 +6657,7 @@ allKitsData["THẦN KINH 14"] = [
     "stt": 6,
     "name": "ALISS",
     "code": "HB4302",
-    "quantity": 6,
-    "note": ""
+    "quantity": 6
   },
   {
     "stt": 7,
@@ -6799,21 +6675,21 @@ allKitsData["THẦN KINH 14"] = [
     "stt": 9,
     "name": "FIX XĂNG",
     "code": "HB0772",
-    "quantity": 6
+    "quantity": 6,
+    "note": "GÃY 1"
   },
   {
     "stt": 10,
     "name": "KÉO MESK",
     "code": "HB2285",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 11,
-    "name": "KÉO CẮT CHỈ (GÃY)",
+    "name": "KÉO CẮT CHỈ",
     "code": "HB1706",
     "quantity": 1,
-    "note": "GÃY 1"
+    "note": "GÃY"
   },
   {
     "stt": 12,
@@ -6823,7 +6699,7 @@ allKitsData["THẦN KINH 14"] = [
   },
   {
     "stt": 13,
-    "name": "PARABOP LỚN",
+    "name": "PARABOP TRUNG",
     "code": "HB3161",
     "quantity": 2
   },
@@ -6837,8 +6713,7 @@ allKitsData["THẦN KINH 14"] = [
     "stt": 15,
     "name": "KÉO MAYO",
     "code": "HB1798",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": "",
@@ -6848,8 +6723,7 @@ allKitsData["THẦN KINH 14"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 14"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 14"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["THẦN KINH 14"].footer = "ĐÃ KIỂM 23/11/2026";
 // Data for THẦN KINH 15
 allKitsData["THẦN KINH 15"] = [
   {
@@ -6916,8 +6790,7 @@ allKitsData["THẦN KINH 15"] = [
     "stt": 11,
     "name": "KÉO CẮT CHỈ",
     "code": "HB1706",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 12,
@@ -6927,7 +6800,7 @@ allKitsData["THẦN KINH 15"] = [
   },
   {
     "stt": 13,
-    "name": "PARABOP LỚN",
+    "name": "PARABOP TRUNG",
     "code": "HB3161",
     "quantity": 2
   },
@@ -6940,9 +6813,8 @@ allKitsData["THẦN KINH 15"] = [
   {
     "stt": 15,
     "name": "KÉO MAYO",
-    "code": "BC236",
-    "quantity": 1,
-    "note": ""
+    "code": "BC326R",
+    "quantity": 1
   },
   {
     "stt": "",
@@ -6952,8 +6824,7 @@ allKitsData["THẦN KINH 15"] = [
     "bold": true
   }
 ];
-allKitsData["THẦN KINH 15"].footer = "ĐÃ KIỂM";
-allKitsData["THẦN KINH 15"].sterilDate = "2026-09-21T07:50:21.596Z";
+allKitsData["THẦN KINH 15"].footer = "ĐÃ KIỂM 23/10/2026";
 // Data for TIỂU PHẪU 1
 allKitsData["TIỂU PHẪU 1"] = [
   {
@@ -6996,7 +6867,7 @@ allKitsData["TIỂU PHẪU 1"] = [
   {
     "stt": 7,
     "name": "FIX XĂNG",
-    "code": "3 BF437<br>1",
+    "code": "3BF4371",
     "quantity": 4
   },
   {
@@ -7008,7 +6879,7 @@ allKitsData["TIỂU PHẪU 1"] = [
   {
     "stt": 9,
     "name": "KÉO MESK DÀI",
-    "code": "LAWTON<br>050620",
+    "code": "BC271R",
     "quantity": 1
   },
   {
@@ -7044,7 +6915,7 @@ allKitsData["TIỂU PHẪU 1"] = [
   {
     "stt": 15,
     "name": "KỀM KẸP KIM",
-    "code": "1545023",
+    "code": "BM066R",
     "quantity": 1
   },
   {
@@ -7055,8 +6926,7 @@ allKitsData["TIỂU PHẪU 1"] = [
     "bold": true
   }
 ];
-allKitsData["TIỂU PHẪU 1"].footer = "ĐÃ KIỂM";
-allKitsData["TIỂU PHẪU 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TIỂU PHẪU 1"].footer = "NHA CẦM NHẦM 1 KELLY - ĐÃ KIỂM 17/11/2026";
 // Data for TIỂU PHẪU 2
 allKitsData["TIỂU PHẪU 2"] = [
   {
@@ -7070,7 +6940,8 @@ allKitsData["TIỂU PHẪU 2"] = [
     "stt": 2,
     "name": "KELLY TRUNG",
     "code": "BH135R",
-    "quantity": 3
+    "quantity": 3,
+    "note": "GÃY 1"
   },
   {
     "stt": 3,
@@ -7101,34 +6972,30 @@ allKitsData["TIỂU PHẪU 2"] = [
     "stt": 7,
     "name": "FIX XĂNG",
     "code": "BF437R",
-    "quantity": 4,
-    "note": "HƯ 1"
+    "quantity": 4
   },
   {
     "stt": 8,
     "name": "KÉO MESK NHỌN",
     "code": "BC161R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 9,
     "name": "KÉO MESK DÀI",
     "code": "BC217R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 10,
     "name": "KÉO CẮT CHỈ",
     "code": "",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 11,
     "name": "PARABOP NHỎ",
-    "code": "BT020R<br>1 Cái không mã",
+    "code": "BT020R",
     "quantity": 2
   },
   {
@@ -7170,16 +7037,14 @@ allKitsData["TIỂU PHẪU 2"] = [
     "bold": true
   }
 ];
-allKitsData["TIỂU PHẪU 2"].footer = "ĐÃ KIỂM";
-allKitsData["TIỂU PHẪU 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TIỂU PHẪU 2"].footer = "ĐÃ KIỂM 18/09/2026";
 // Data for TIỂU PHẪU 3
 allKitsData["TIỂU PHẪU 3"] = [
   {
     "stt": 1,
     "name": "KELLY NHỎ",
-    "code": "BH111R",
-    "quantity": 2,
-    "note": "HEBU-0515"
+    "code": "HEBU-0515",
+    "quantity": 2
   },
   {
     "stt": 2,
@@ -7214,7 +7079,7 @@ allKitsData["TIỂU PHẪU 3"] = [
   {
     "stt": 7,
     "name": "FIX XĂNG",
-    "code": "2.437R<br>2.431R",
+    "code": "437R",
     "quantity": 4
   },
   {
@@ -7256,20 +7121,18 @@ allKitsData["TIỂU PHẪU 3"] = [
   {
     "stt": 14,
     "name": "KỀM KẸP KIM",
-    "code": "HB2202",
-    "quantity": 1,
-    "note": "HEBU"
+    "code": "BM066R",
+    "quantity": 1
   },
   {
     "stt": "",
     "name": "TỔNG CỘNG",
-    "code": "(ĐÃ KIỂM 01/2026)",
+    "code": "",
     "quantity": 24,
     "bold": true
   }
 ];
-allKitsData["TIỂU PHẪU 3"].footer = "ĐÃ KIỂM 01/2026";
-allKitsData["TIỂU PHẪU 3"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TIỂU PHẪU 3"].footer = "ĐÃ KIỂM 29/09/2026";
 // Data for TIỂU PHẪU 4
 allKitsData["TIỂU PHẪU 4"] = [
   {
@@ -7314,29 +7177,26 @@ allKitsData["TIỂU PHẪU 4"] = [
   {
     "stt": 7,
     "name": "FIX XĂNG",
-    "code": "2.BF437R, 2.BF431R",
+    "code": "2.BF437R<br>2.BF431R",
     "quantity": 4
   },
   {
     "stt": 8,
     "name": "KÉO MESK NHỌN",
     "code": "BC157R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 9,
     "name": "KÉO MESK DÀI",
     "code": "BC271R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 10,
     "name": "KÉO CẮT CHỈ",
     "code": "50114",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 11,
@@ -7376,36 +7236,34 @@ allKitsData["TIỂU PHẪU 4"] = [
     "bold": true
   }
 ];
-allKitsData["TIỂU PHẪU 4"].footer = "ĐÃ KIỂM";
-allKitsData["TIỂU PHẪU 4"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TIỂU PHẪU 4"].footer = "ĐÃ KIỂM 21/08/2026";
 // Data for TRUNG PHẪU 1
 allKitsData["TRUNG PHẪU 1"] = [
   {
     "stt": 1,
-    "name": "KELLY CONG",
-    "code": "BH135R",
-    "quantity": 11,
+    "name": "KELLY TRUNG",
+    "code": "BH135R-11 CÂY",
+    "quantity": 12,
     "note": "GÃY 3"
   },
   {
     "stt": 2,
-    "name": "KELLY CONG",
-    "code": "BH141R",
-    "quantity": 1
+    "name": "",
+    "code": "BH141R-01 CÂY",
+    "quantity": ""
   },
   {
     "stt": 3,
     "name": "KỀM KẸP KIM",
     "code": "BM066R",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 4,
     "name": "KỀM KẸP KIM",
     "code": "HB2202",
-    "quantity": 1,
-    "note": "Gãy"
+    "quantity": 0,
+    "note": "HƯ"
   },
   {
     "stt": 5,
@@ -7423,15 +7281,13 @@ allKitsData["TRUNG PHẪU 1"] = [
     "stt": 7,
     "name": "KÉO MESK",
     "code": "BC271",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 8,
     "name": "XÀ MÂU",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 9,
@@ -7455,8 +7311,7 @@ allKitsData["TRUNG PHẪU 1"] = [
     "stt": 12,
     "name": "NHÍP KHÔNG MẤU",
     "code": "BD031R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 13,
@@ -7491,7 +7346,7 @@ allKitsData["TRUNG PHẪU 1"] = [
   {
     "stt": 18,
     "name": "PARAPOP NHỎ",
-    "code": "BT020",
+    "code": "BT020R",
     "quantity": 2
   },
   {
@@ -7509,7 +7364,7 @@ allKitsData["TRUNG PHẪU 1"] = [
   {
     "stt": 21,
     "name": "BABCOCK",
-    "code": "(FB032,EA032,<br>FB936)",
+    "code": "FB032<br>EA032<br>FB936",
     "quantity": 3
   },
   {
@@ -7522,8 +7377,7 @@ allKitsData["TRUNG PHẪU 1"] = [
     "stt": 23,
     "name": "KẸP TĂM BÔNG",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 24,
@@ -7547,12 +7401,11 @@ allKitsData["TRUNG PHẪU 1"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 52,
+    "quantity": 51,
     "bold": true
   }
 ];
-allKitsData["TRUNG PHẪU 1"].footer = "ĐÃ KIỂM";
-allKitsData["TRUNG PHẪU 1"].sterilDate = "2026-09-21T07:53:57.570Z";
+allKitsData["TRUNG PHẪU 1"].footer = "ĐÃ KIỂM 05/08/2026";
 // Data for TRUNG PHẪU 2
 allKitsData["TRUNG PHẪU 2"] = [
   {
@@ -7589,15 +7442,14 @@ allKitsData["TRUNG PHẪU 2"] = [
     "stt": 6,
     "name": "KỀM KẸP KIM",
     "code": "BM240R",
-    "quantity": 0,
-    "note": "Gãy"
+    "quantity": 1,
+    "note": "HƯ"
   },
   {
     "stt": 7,
     "name": "KỀM KẸP KIM",
     "code": "BM066R",
-    "quantity": 2,
-    "note": ""
+    "quantity": 2
   },
   {
     "stt": 8,
@@ -7633,15 +7485,13 @@ allKitsData["TRUNG PHẪU 2"] = [
     "stt": 13,
     "name": "KELLY CONG NHỎ",
     "code": "EA315R",
-    "quantity": 15,
-    "note": ""
+    "quantity": 15
   },
   {
     "stt": 14,
     "name": "ALISS NHỎ",
     "code": "HB4302",
-    "quantity": 4,
-    "note": ""
+    "quantity": 4
   },
   {
     "stt": 15,
@@ -7707,22 +7557,20 @@ allKitsData["TRUNG PHẪU 2"] = [
     "stt": 25,
     "name": "KÉO MESK",
     "code": "BC670R",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 26,
     "name": "KÉO MAYO",
     "code": "",
-    "quantity": 1,
-    "note": ""
+    "quantity": 1
   },
   {
     "stt": 27,
     "name": "QUE THĂM DÒ",
     "code": "BN095",
     "quantity": 1,
-    "note": "Ép lẻ"
+    "note": "ÉP LẺ"
   },
   {
     "stt": 28,
@@ -7734,12 +7582,11 @@ allKitsData["TRUNG PHẪU 2"] = [
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 57,
+    "quantity": 58,
     "bold": true
   }
 ];
-allKitsData["TRUNG PHẪU 2"].footer = "ĐÃ KIỂM";
-allKitsData["TRUNG PHẪU 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TRUNG PHẪU 2"].footer = "ĐÃ KIỂM 05/08/2026";
 // Data for TV CỔ
 allKitsData["TV CỔ"] = [
   {
@@ -7776,8 +7623,7 @@ allKitsData["TV CỔ"] = [
     "stt": 6,
     "name": "CÒ THẲNG",
     "code": "ROLAND",
-    "quantity": 1,
-    "note": "ĐÃ THANH LÝ 1"
+    "quantity": 1
   },
   {
     "stt": 7,
@@ -7973,7 +7819,7 @@ allKitsData["TV CỔ"] = [
     "bold": true
   }
 ];
-allKitsData["TV CỔ"].footer = "ĐÃ KIỂM";
+allKitsData["TV CỔ"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for TV LƯNG 1
 allKitsData["TV LƯNG 1"] = [
   {
@@ -8083,15 +7929,13 @@ allKitsData["TV LƯNG 1"] = [
     "stt": 18,
     "name": "KÉO CẮT CHỈ",
     "code": "BC547R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 19,
     "name": "KÉO MESK",
     "code": "BC607R",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 20,
@@ -8196,15 +8040,20 @@ allKitsData["TV LƯNG 1"] = [
     "quantity": 1
   },
   {
+    "stt": 37,
+    "name": "KỀM TĂM BÔNG",
+    "code": "BF123R",
+    "quantity": 1
+  },
+  {
     "stt": "",
     "name": "TỔNG CỘNG",
     "code": "",
-    "quantity": 36,
+    "quantity": 37,
     "bold": true
   }
 ];
-allKitsData["TV LƯNG 1"].footer = "ĐÃ KIỂM";
-allKitsData["TV LƯNG 1"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TV LƯNG 1"].footer = "ĐÃ KIỂM 28/07/2026";
 // Data for TV LƯNG 2
 allKitsData["TV LƯNG 2"] = [
   {
@@ -8373,22 +8222,19 @@ allKitsData["TV LƯNG 2"] = [
     "stt": 28,
     "name": "KÉO MESK",
     "code": "BC271",
-    "quantity": 1,
-    "note": "CÙN"
+    "quantity": 1
   },
   {
     "stt": 29,
     "name": "KỀM KẸP KIM",
     "code": "125,45018",
-    "quantity": 1,
-    "note": "MÒN"
+    "quantity": 1
   },
   {
     "stt": 30,
     "name": "KỀM KẸP KIM",
     "code": "SU 16062",
-    "quantity": 1,
-    "note": "MÒN"
+    "quantity": 1
   },
   {
     "stt": 31,
@@ -8428,8 +8274,7 @@ allKitsData["TV LƯNG 2"] = [
     "bold": true
   }
 ];
-allKitsData["TV LƯNG 2"].footer = "ĐÃ KIỂM";
-allKitsData["TV LƯNG 2"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["TV LƯNG 2"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for VI PHẪU BS PHƯỚC
 allKitsData["VI PHẪU BS PHƯỚC"] = [
   {
@@ -8506,100 +8351,86 @@ allKitsData["VI PHẪU BS PHƯỚC"] = [
     "bold": true
   }
 ];
-allKitsData["VI PHẪU BS PHƯỚC"].footer = "ĐÃ KIỂM";
-allKitsData["VI PHẪU BS PHƯỚC"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["VI PHẪU BS PHƯỚC"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for VI PHẪU CŨ (MỔ HỞ)
 allKitsData["VI PHẪU CŨ (MỔ HỞ)"] = [
   {
     "stt": 1,
     "name": "KELLY CONG",
     "code": "",
-    "quantity": 5,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 5
   },
   {
     "stt": 2,
     "name": "PARAPOP MÓC",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 3,
     "name": "SODE CÁNH BƯỚM",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 4,
     "name": "MÓC DA 4 RĂNG",
     "code": "",
-    "quantity": 3,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 3
   },
   {
     "stt": 5,
     "name": "KÉO MESK",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 6,
     "name": "KỀM KẸP KIM",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 7,
     "name": "FIXANG",
     "code": "",
-    "quantity": 5,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 5
   },
   {
     "stt": 8,
     "name": "XÀ MÂU",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 9,
     "name": "ỐNG HÚT SỐ 6",
     "code": "",
-    "quantity": 2,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 2
   },
   {
     "stt": 10,
     "name": "CÁN DAO SỐ 3",
     "code": "",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 11,
     "name": "MÓC DA NHỌN 1 RĂNG",
     "code": "",
-    "quantity": 3,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 3
   },
   {
     "stt": 12,
     "name": "NHÍP MẤU",
     "code": "proset",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": 13,
     "name": "LƯỠI CƯA DỌC",
     "code": "hall (5023-131)",
-    "quantity": 1,
-    "note": "Nguyên bộ rỉ sét"
+    "quantity": 1
   },
   {
     "stt": "",
@@ -8609,8 +8440,7 @@ allKitsData["VI PHẪU CŨ (MỔ HỞ)"] = [
     "bold": true
   }
 ];
-allKitsData["VI PHẪU CŨ (MỔ HỞ)"].footer = "ĐÃ KIỂM";
-allKitsData["VI PHẪU CŨ (MỔ HỞ)"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["VI PHẪU CŨ (MỔ HỞ)"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for VP CỘT SỐNG
 allKitsData["VP CỘT SỐNG"] = [
   {
@@ -8624,7 +8454,7 @@ allKitsData["VP CỘT SỐNG"] = [
     "name": "KÉO CẮT CHỈ",
     "code": "",
     "quantity": 0,
-    "note": "Gãy, đã thanh lí"
+    "note": "gãy"
   },
   {
     "stt": 3,
@@ -8682,8 +8512,7 @@ allKitsData["VP CỘT SỐNG"] = [
     "bold": true
   }
 ];
-allKitsData["VP CỘT SỐNG"].footer = "ĐÃ KIỂM";
-allKitsData["VP CỘT SỐNG"].sterilDate = "2026-09-21T07:50:50.570Z";
+allKitsData["VP CỘT SỐNG"].footer = "ĐÃ KIỂM 25/02/2026";
 // Data for XƯƠNG CHI DƯỚI
 allKitsData["XƯƠNG CHI DƯỚI"] = [
   {
@@ -8715,14 +8544,14 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
     "name": "KELLY CONG",
     "code": "BH167",
     "quantity": 6,
-    "note": "GÃY 1 (đã thanh lí), Hư 2"
+    "note": "GÃY 1"
   },
   {
     "stt": 6,
     "name": "FIXANG",
     "code": "BF432",
     "quantity": 6,
-    "note": "GÃY 1 (đã thanh lí), Hư 3"
+    "note": "GÃY 1"
   },
   {
     "stt": 7,
@@ -8740,8 +8569,7 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
     "stt": 9,
     "name": "ALISS",
     "code": "AE026",
-    "quantity": 4,
-    "note": "HƯ 4"
+    "quantity": 4
   },
   {
     "stt": 10,
@@ -8784,14 +8612,14 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
     "name": "ĐỤC LÒNG MÁNG",
     "code": "FL574",
     "quantity": 2,
-    "note": "Mẻ 2"
+    "note": "Mẻ"
   },
   {
     "stt": 17,
     "name": "ĐỤC THẲNG",
     "code": "FL524",
     "quantity": 2,
-    "note": "Mẻ 2"
+    "note": "Mẻ"
   },
   {
     "stt": 18,
@@ -8847,14 +8675,14 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
     "name": "KÉO CẮT CHỈ",
     "code": "5060",
     "quantity": 1,
-    "note": "CÙN"
+    "note": "Cùn"
   },
   {
     "stt": 27,
     "name": "KÉO MESK",
     "code": "",
     "quantity": 1,
-    "note": "CÙN"
+    "note": "Cùn"
   },
   {
     "stt": "",
@@ -8864,8 +8692,7 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
     "bold": true
   }
 ];
-allKitsData["XƯƠNG CHI DƯỚI"].footer = "ĐÃ KIỂM";
-allKitsData["XƯƠNG CHI DƯỚI"].sterilDate = "2026-03-06T23:50:37.187Z";
+allKitsData["XƯƠNG CHI DƯỚI"].footer = "ĐÃ KIỂM 25/03/2026";
 // Data for XƯƠNG CHI TRÊN
 allKitsData["XƯƠNG CHI TRÊN"] = [
   {
@@ -8885,7 +8712,7 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
     "name": "KELLY CONG DÀI",
     "code": "BH 183",
     "quantity": 8,
-    "note": "GÃY 1 đã gửi thanh lý"
+    "note": "GÃY 1"
   },
   {
     "stt": 4,
@@ -8924,7 +8751,7 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
     "name": "KỀM KẸP KIM NGẮN",
     "code": "",
     "quantity": 1,
-    "note": "HƯ 1 đã gửi thanh lý"
+    "note": "HƯ"
   },
   {
     "stt": 10,
@@ -8975,7 +8802,7 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
     "name": "ĐỤC THẲNG",
     "code": "FL524",
     "quantity": 2,
-    "note": "Mẻ 2"
+    "note": "Mẻ"
   },
   {
     "stt": 18,
@@ -9021,5 +8848,4 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
     "bold": true
   }
 ];
-allKitsData["XƯƠNG CHI TRÊN"].footer = "ĐÃ KIỂM";
-allKitsData["XƯƠNG CHI TRÊN"].sterilDate = "2026-03-06T23:50:40.833Z";
+allKitsData["XƯƠNG CHI TRÊN"].footer = "ĐÃ KIỂM 25/02/2026";
