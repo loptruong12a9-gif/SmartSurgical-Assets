@@ -1,4 +1,4 @@
-var APP_VERSION = "v3.7 GOLD (FINAL) (16:41:15 4/12/2026)";
+var APP_VERSION = "v3.7 GOLD (FINAL) (16:43:19 4/12/2026)";
 var kitReportDataStore = {};
 var kitDefinitions = [
     {
@@ -8758,8 +8758,8 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
   },
   {
     "stt": 11,
-    "name": "NHÍP KHÔNG MẤU",
-    "code": "",
+    "name": "NHÍP KHÔNG MẤU NGẮN\n\n-NHÍP KHÔNG MẤU DÀI",
+    "code": "HEBU0332\n\nBD0031R",
     "quantity": 2
   },
   {
