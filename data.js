@@ -1,4 +1,4 @@
-var APP_VERSION = "v3.7 GOLD (FINAL) (16:39:42 4/12/2026)";
+var APP_VERSION = "v3.7 GOLD (FINAL) (16:41:15 4/12/2026)";
 var kitReportDataStore = {};
 var kitDefinitions = [
     {
@@ -8546,7 +8546,7 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
   {
     "stt": 6,
     "name": "FIXANG",
-    "code": "BF433",
+    "code": "BF432",
     "quantity": 6,
     "note": ""
   },
@@ -8690,7 +8690,6 @@ allKitsData["XƯƠNG CHI DƯỚI"] = [
   }
 ];
 allKitsData["XƯƠNG CHI DƯỚI"].footer = "ĐÃ KIỂM 25/03/2026";
-allKitsData["XƯƠNG CHI DƯỚI"].sterilDate = "2026-12-04T09:39:33.776Z";
 // Data for XƯƠNG CHI TRÊN
 allKitsData["XƯƠNG CHI TRÊN"] = [
   {
@@ -8708,9 +8707,9 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
   {
     "stt": 3,
     "name": "KELLY CONG DÀI",
-    "code": "BH 183",
+    "code": "BH 183R",
     "quantity": 8,
-    "note": "GÃY 1"
+    "note": ""
   },
   {
     "stt": 4,
@@ -8721,7 +8720,7 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
   {
     "stt": 5,
     "name": "FIXANG",
-    "code": "",
+    "code": "BF433R",
     "quantity": 5
   },
   {
@@ -8729,14 +8728,14 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
     "name": "KÉO CẮT CHỈ",
     "code": "",
     "quantity": 1,
-    "note": "CÙN"
+    "note": ""
   },
   {
     "stt": 7,
     "name": "KÉO MESK",
     "code": "",
     "quantity": 1,
-    "note": "Cùn"
+    "note": ""
   },
   {
     "stt": 8,
@@ -8847,3 +8846,4 @@ allKitsData["XƯƠNG CHI TRÊN"] = [
   }
 ];
 allKitsData["XƯƠNG CHI TRÊN"].footer = "ĐÃ KIỂM 25/02/2026";
+allKitsData["XƯƠNG CHI TRÊN"].sterilDate = "2026-12-04T09:40:13.352Z";
